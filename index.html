@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>鹈鹕骑行记 · Pelican Ride</title><link rel="stylesheet" href="/src/style.css"></head>
+<body data-mode="home">
+<canvas id="view" aria-label="海滨骑行赛道"></canvas>
+<svg style="display:none">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke-width="4" d="M6 4 L20 12 6 20Z"/></symbol>
+<symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="M16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></symbol>
+<symbol id="fish" viewBox="0 0 36 24"><path d="M2 12Q13 -4 26 9L34 4 32 12 34 20 26 15Q13 28 2 12Z" fill="#ffbe25"/><circle fill="currentColor" cx="10" cy="11" r="1"/></symbol>
+</svg>
+<div id="tools"><button class="round" id="pause" aria-label="暂停"><svg><use href="#pauseIcon"/></svg></button><button class="round" id="sound" aria-label="静音"><svg><use href="#volume"/></svg></button><button class="round" id="full" aria-label="全屏"><svg><use href="#expand"/></svg></button></div>
+<button id="mapButton"><small>第一章 · 蔚蓝海岸</small><span id="destination"></span></button>
+<main id="home">
+ <div class="brand">
+  <div class="english"><i></i>PELICAN RIDE<i></i></div>
+  <h1 aria-label="鹈鹕骑行记"><span data-label="鹈鹕">鹈鹕</span><span data-label="骑行记">骑行记</span></h1>
+  <svg class="splash" viewBox="0 0 400 44"><path fill="#fff" d="M9 26Q185 1 374 12L349 18 388 20Q231 18 54 40l33-13Z"/><path fill="#00b3d2" d="M25 27Q193 4 359 14Q204 14 72 34l37-11Z"/></svg>
+ </div>
+ <button id="start" class="primary"><svg><use href="#play"/></svg>开始骑行</button>
+</main>
+<div id="help"><div><kbd>←</kbd><kbd>→</kbd>转向</div><b></b><div><kbd>空格</kbd>跳跃<span> / 长按滑翔</span></div></div>
+<div id="hud"><div class="stats"><svg><use href="#fish"/></svg><strong id="count">0</strong><b></b><span id="time">00:00</span></div><div id="meter"><div id="bar"><i></i></div><small id="remaining"></small></div></div>
+<div id="ability"></div><div id="cue"></div>
+<div id="touch"><button data-key="ArrowLeft">←</button><button data-key="ArrowRight">→</button><button data-key="ArrowDown">下潜</button><button id="ram" data-key="ShiftLeft">冲撞</button><button data-key="Space">跳跃<br><small>再按连跳</small></button></div>
+<div id="powers" hidden>
+  <div class="pick-title"><span id="allowance"></span> <span id="seconds"></span></div>
+  <div id="choices"></div><div class="countdown"></div>
+</div>
+<div id="activePower" hidden></div>
+<div id="notice"></div><div id="flash"></div>
+<div id="overlay" hidden>
+<section id="map" hidden>
+  <h2>选择关卡</h2><div id="tabs"></div>
+  <div id="routes"></div><div id="bag"></div><button id="closeMap">返回首页</button>
+</section>
+<section id="result"><small id="stageName"></small><h2></h2><div id="rating" hidden></div><p id="summary"></p><small id="moves">空格二段跳 / 长按滑翔 · ↓ 低头或俯冲 · Shift 冲撞</small>
+<div id="reward" hidden><strong>通关奖励 · 任选一项</strong><div id="prizes"></div><small>所选道具的开局次数 +1，可留到以后使用</small></div>
+<div id="receipt" hidden></div><button id="resume" class="primary">继续骑行</button><button id="retry">重新开始</button><button id="routesLink">选择关卡</button><button id="back">返回首页</button></section></div>
+<script type="module" src="/src/main.js"></script></body></html>
