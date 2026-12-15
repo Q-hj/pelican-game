@@ -1,0 +1,19 @@
+{
+  "name": "pelican-pedal",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A 3D endless runner where a pelican rides a bicycle. Everything is procedurally generated.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:single": "vite build && node scripts/build-single-file.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

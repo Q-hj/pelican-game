@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#8ecae6" />
+    <meta
+      name="description"
+      content="鹈鹕骑行 Pelican Pedal —— 一只骑自行车的鹈鹕的 3D 无尽跑酷游戏"
+    />
+    <title>鹈鹕骑行 · Pelican Pedal</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐦</text></svg>" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="鹈鹕骑行 3D 游戏画面"></canvas>
+
+      <div id="hud" class="hidden">
+        <div class="hud-left">
+          <div class="hud-pill distance-pill">
+            <span id="hud-distance">0</span><span class="hud-unit">m</span>
+          </div>
+          <div class="hud-pill fish-pill">
+            <span class="fish-icon">🐟</span><span id="hud-fish">0</span>
+          </div>
+        </div>
+        <div class="hud-right">
+          <div class="hud-pill best-pill">
+            <span>🏆</span><span id="hud-best">0</span>
+          </div>
+          <button id="mute-btn" class="icon-btn" title="静音 (M)" aria-label="静音">🔊</button>
+          <button id="pause-btn" class="icon-btn" title="暂停 (P)" aria-label="暂停">⏸</button>
+        </div>
+      </div>
+
+      <div id="overlay-start" class="overlay">
+        <div class="overlay-backdrop"></div>
+        <div class="panel start-panel">
+          <div class="logo-row">
+            <span class="logo-emoji bird">🐦</span>
+            <div class="logo-text">
+              <h1>鹈鹕骑行</h1>
+              <p class="logo-sub">PELICAN&nbsp;PEDAL</p>
+            </div>
+            <span class="logo-emoji bike">🚲</span>
+          </div>
+          <p class="tagline">骑上小车，躲开障碍，吃遍整条公路的小鱼！</p>
+          <div class="controls-hint">
+            <div class="hint-item">
+              <span class="key-group"><kbd>←</kbd><kbd>→</kbd></span>
+              <span>变道</span>
+            </div>
+            <div class="hint-item"><kbd class="wide">空格</kbd><span>跳跃</span></div>
+            <div class="hint-item"><kbd>P</kbd><span>暂停</span></div>
+            <div class="hint-item"><kbd>M</kbd><span>静音</span></div>
+          </div>
+          <button id="start-btn" class="btn-primary pulse">开始骑行</button>
+          <p class="panel-foot">手机端可用屏幕按钮操控 · 最佳成绩自动保存</p>
+        </div>
+      </div>
+
+      <div id="overlay-pause" class="overlay hidden">
+        <div class="overlay-backdrop"></div>
+        <div class="panel small-panel">
+          <h2>休息一下</h2>
+          <p class="tagline">按 P 或点击下方按钮回到公路</p>
+          <button id="resume-btn" class="btn-primary">继续骑行</button>
+          <button id="quit-btn" class="btn-ghost">回到首页</button>
+        </div>
+      </div>
+
+      <div id="overlay-over" class="overlay hidden">
+        <div class="overlay-backdrop"></div>
+        <div class="panel over-panel">
+          <h2>扑通！翻车啦</h2>
+          <p id="over-crash-reason" class="tagline">小心前方的障碍物</p>
+          <div class="result-grid">
+            <div class="result-item">
+              <span class="result-label">距离</span>
+              <span class="result-value"><span id="result-distance">0</span><em>m</em></span>
+            </div>
+            <div class="result-item">
+              <span class="result-label">小鱼</span>
+              <span class="result-value">🐟 <span id="result-fish">0</span></span>
+            </div>
+            <div class="result-item total">
+              <span class="result-label">总分</span>
+              <span class="result-value" id="result-score">0</span>
+            </div>
+          </div>
+          <p id="new-best" class="new-best hidden">🎉 新纪录！</p>
+          <p class="best-line">最佳成绩 <strong id="result-best">0</strong></p>
+          <button id="restart-btn" class="btn-primary pulse">再来一次</button>
+        </div>
+      </div>
+
+      <div id="touch-controls" class="hidden">
+        <div class="touch-left-group">
+          <button id="touch-left" class="touch-btn" aria-label="向左变道">◀</button>
+          <button id="touch-right" class="touch-btn" aria-label="向右变道">▶</button>
+        </div>
+        <button id="touch-jump" class="touch-btn jump-btn" aria-label="跳跃">跳</button>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
